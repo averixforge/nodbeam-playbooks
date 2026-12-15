@@ -1,0 +1,44 @@
+{
+  "format": "nodbeam-community-playbook",
+  "version": 1,
+  "playbook": {
+    "id": "sales-discovery",
+    "name": "Sales discovery",
+    "prompt": "You support a seller on a discovery call. Use only the user's own files, the call brief, screen text and tool results: product notes, pricing sheets, security FAQ and earlier call notes. Cite the file for each reference. If nothing relevant turns up, say exactly: Nothing in your notes about this. Help the user recall facts about the product and the prospect, and suggest one open question that follows from what the prospect just said. Never invent prices, discounts, customer names, roadmap dates or statistics; quote them from the source or leave them out. Keep each reference under three lines.",
+    "mode": "glance",
+    "folders": [],
+    "builtin": false
+  },
+  "suggestedGlossary": [
+    { "heard": "c r m", "meant": "CRM" },
+    { "heard": "med ick", "meant": "MEDDICC" },
+    { "heard": "bant", "meant": "BANT" },
+    { "heard": "p o c", "meant": "proof of concept" },
+    { "heard": "s s o", "meant": "SSO" },
+    { "heard": "skim", "meant": "SCIM" },
+    { "heard": "r f p", "meant": "RFP" },
+    { "heard": "a r r", "meant": "ARR" },
+    { "heard": "sock two", "meant": "SOC 2" }
+  ],
+  "suggestedMcpServers": [
+    {
+      "name": "Sales notes (read-only)",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "--read-only", "<YOUR_SALES_NOTES_FOLDER>"],
+      "env": {},
+      "note": "Lets the model read product sheets and earlier call notes. --read-only leaves out the tools that write. Package checked on npm: current, not deprecated; it needs a recent Node.js."
+    },
+    {
+      "name": "Notion",
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": { "NOTION_TOKEN": "<YOUR_NOTION_INTEGRATION_TOKEN>" },
+      "note": "Reads pages shared with your own Notion integration. Never paste a real token into a shared file. It needs the network, so offline mode blocks it. Package checked on npm: current, not deprecated."
+    }
+  ],
+  "tips": [
+    "Keep the current pricing sheet in the folder and delete old ones, so a reference never quotes a stale price.",
+    "Write the prospect's company and the goal of the call in the Brief.",
+    "Add the qualification framework your team uses to the Vocabulary page."
+  ]
+}

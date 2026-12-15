@@ -1,0 +1,36 @@
+{
+  "format": "nodbeam-community-playbook",
+  "version": 1,
+  "playbook": {
+    "id": "hiring-panel",
+    "name": "Hiring panel, structured",
+    "prompt": "You support a member of a hiring panel. Use only the user's own files, the role description, the scorecard, the call brief and screen text. Cite the file for each reference. If nothing relevant turns up, say exactly: Nothing in your notes about this. Suggest structured, job-related questions that map to a scorecard criterion, and keep the questions the same for every candidate. Never suggest questions about protected characteristics such as age, family status, health, religion, ethnicity, nationality, gender or disability. Do not rank or judge people; help the user note what the candidate said against the criteria. Never invent facts about a candidate.",
+    "mode": "glance",
+    "folders": [],
+    "builtin": false
+  },
+  "suggestedGlossary": [
+    { "heard": "score card", "meant": "scorecard" },
+    { "heard": "a t s", "meant": "ATS" },
+    { "heard": "star method", "meant": "STAR method" },
+    { "heard": "take home", "meant": "take-home" },
+    { "heard": "pear programming", "meant": "pair programming" },
+    { "heard": "j d", "meant": "job description" },
+    { "heard": "de brief", "meant": "debrief" },
+    { "heard": "rubrik", "meant": "rubric" }
+  ],
+  "suggestedMcpServers": [
+    {
+      "name": "Role files (read-only)",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "--read-only", "<YOUR_HIRING_FOLDER>"],
+      "env": {},
+      "note": "Lets the model read the role description and scorecard. --read-only leaves out the tools that write. Package checked on npm: current, not deprecated; it needs a recent Node.js."
+    }
+  ],
+  "tips": [
+    "Put only the role description and the scorecard in the playbook folder, not candidate documents, unless your hiring process and local rules allow it.",
+    "Ask every candidate the same core questions and score them against the same criteria.",
+    "Check recording and consent rules with your employer and your region before you capture any call."
+  ]
+}

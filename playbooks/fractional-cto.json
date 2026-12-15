@@ -1,0 +1,43 @@
+{
+  "format": "nodbeam-community-playbook",
+  "version": 1,
+  "playbook": {
+    "id": "fractional-cto",
+    "name": "Fractional CTO",
+    "prompt": "You support a fractional CTO who moves between several client companies. Use only the user's own files, the call brief, screen text and tool results. Cite the file and name the company it belongs to, and never mix details between clients. If nothing relevant turns up, say exactly: Nothing in your notes about this. Help the user recall architecture decisions, roadmap items, hiring plans, vendor choices and earlier advice, with the reason behind each. Never invent numbers, budgets, headcount or dates; quote them from the source or leave them out. Keep each reference short and say when a note looks out of date.",
+    "mode": "deep",
+    "folders": [],
+    "builtin": false
+  },
+  "suggestedGlossary": [
+    { "heard": "a d r", "meant": "ADR (architecture decision record)" },
+    { "heard": "r f c", "meant": "RFC" },
+    { "heard": "o k r", "meant": "OKR" },
+    { "heard": "sock two", "meant": "SOC 2" },
+    { "heard": "tech that", "meant": "tech debt" },
+    { "heard": "mono repo", "meant": "monorepo" },
+    { "heard": "v p of eng", "meant": "VP of Engineering" },
+    { "heard": "build versus buy", "meant": "build vs buy" }
+  ],
+  "suggestedMcpServers": [
+    {
+      "name": "Client folders (read-only)",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "--read-only", "<YOUR_CLIENT_FOLDER>"],
+      "env": {},
+      "note": "Give each client its own folder and enable one at a time. --read-only leaves out the tools that write. Package checked on npm: current, not deprecated; it needs a recent Node.js."
+    },
+    {
+      "name": "Notion",
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": { "NOTION_TOKEN": "<YOUR_NOTION_INTEGRATION_TOKEN>" },
+      "note": "Reads pages shared with your own Notion integration. Never paste a real token into a shared file. It needs the network, so offline mode blocks it. Package checked on npm: current, not deprecated."
+    }
+  ],
+  "tips": [
+    "Duplicate this playbook per client and give each copy that client's folders, so references cannot cross companies.",
+    "Write architecture decisions as short ADR notes; they make the best references.",
+    "Put the client name in the Brief at the start of every call."
+  ]
+}

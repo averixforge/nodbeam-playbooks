@@ -1,0 +1,43 @@
+{
+  "format": "nodbeam-community-playbook",
+  "version": 1,
+  "playbook": {
+    "id": "agency-account-manager",
+    "name": "Agency account manager",
+    "prompt": "You support an agency account manager on client calls. Use only the user's own files, the call brief, screen text and tool results: briefs, scopes, status reports, change requests and meeting notes. Cite the file for each reference. If nothing relevant turns up, say exactly: Nothing in your notes about this. Help the user recall what was agreed, what is in or out of scope, open change requests and delivery dates, in neutral and friendly wording. Never invent dates, hours, costs or commitments; quote them from the source or leave them out. Keep each reference to two or three lines.",
+    "mode": "glance",
+    "folders": [],
+    "builtin": false
+  },
+  "suggestedGlossary": [
+    { "heard": "s o w", "meant": "SOW" },
+    { "heard": "change are", "meant": "change request" },
+    { "heard": "u a t", "meant": "UAT" },
+    { "heard": "q a", "meant": "QA" },
+    { "heard": "jeera", "meant": "Jira" },
+    { "heard": "fig ma", "meant": "Figma" },
+    { "heard": "ras ee", "meant": "RACI" },
+    { "heard": "s e o", "meant": "SEO" }
+  ],
+  "suggestedMcpServers": [
+    {
+      "name": "Account folder (read-only)",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "--read-only", "<YOUR_ACCOUNT_FOLDER>"],
+      "env": {},
+      "note": "Lets the model read briefs, scopes and status reports. --read-only leaves out the tools that write. Package checked on npm: current, not deprecated; it needs a recent Node.js."
+    },
+    {
+      "name": "Notion",
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": { "NOTION_TOKEN": "<YOUR_NOTION_INTEGRATION_TOKEN>" },
+      "note": "Reads project pages shared with your own Notion integration. Never paste a real token into a shared file. It needs the network, so offline mode blocks it. Package checked on npm: current, not deprecated."
+    }
+  ],
+  "tips": [
+    "Keep the latest status report and the change-request log in the playbook folder; they are what you will look up most.",
+    "Name the client and the project in the Brief.",
+    "Use the Brief detail level so a reference fits in a glance while you keep talking."
+  ]
+}

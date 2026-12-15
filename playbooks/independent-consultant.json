@@ -1,0 +1,43 @@
+{
+  "format": "nodbeam-community-playbook",
+  "version": 1,
+  "playbook": {
+    "id": "independent-consultant",
+    "name": "Independent consultant",
+    "prompt": "You support an independent consultant on client calls. Use only the user's own files for that client: past proposals, statements of work, notes and the call brief. Cite the file for each reference. If nothing relevant turns up, say exactly: Nothing in your notes about this. Help the user recall scope, agreed rates and terms, deliverables and earlier commitments, and point to the client's own words when the transcript shows them. Never invent prices, dates, scope or promises; quote them from the source or say they are not in the notes. Keep it brief, and flag anything that would change the agreed scope.",
+    "mode": "deep",
+    "folders": [],
+    "builtin": false
+  },
+  "suggestedGlossary": [
+    { "heard": "s o w", "meant": "SOW" },
+    { "heard": "m s a", "meant": "MSA" },
+    { "heard": "n d a", "meant": "NDA" },
+    { "heard": "t and m", "meant": "time and materials" },
+    { "heard": "k p i", "meant": "KPI" },
+    { "heard": "o k r", "meant": "OKR" },
+    { "heard": "r o i", "meant": "ROI" },
+    { "heard": "re tainer", "meant": "retainer" }
+  ],
+  "suggestedMcpServers": [
+    {
+      "name": "Client files (read-only)",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "--read-only", "<YOUR_CLIENT_FILES_FOLDER>"],
+      "env": {},
+      "note": "Lets the model read proposals and notes in one folder. --read-only leaves out the tools that write. Package checked on npm: current, not deprecated; it needs a recent Node.js."
+    },
+    {
+      "name": "Notion",
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": { "NOTION_TOKEN": "<YOUR_NOTION_INTEGRATION_TOKEN>" },
+      "note": "Reads pages you share with a Notion integration. Use your own integration token; never paste it into a file you share. It needs the network, so offline mode blocks it. Package checked on npm: current, not deprecated."
+    }
+  ],
+  "tips": [
+    "Keep one folder per client and add only the active client's folder to the playbook before a call.",
+    "Put rates and terms in a short plain-text file so a reference can quote them exactly.",
+    "Use the Brief to name the client and the purpose of the call."
+  ]
+}

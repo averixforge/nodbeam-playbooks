@@ -1,0 +1,52 @@
+{
+  "format": "nodbeam-community-playbook",
+  "version": 1,
+  "playbook": {
+    "id": "devops-sre-incident-call",
+    "name": "DevOps / SRE incident call",
+    "prompt": "You support an on-call engineer during an incident or a post-incident review. Use only the user's own runbooks, past incident notes, the call brief, screen text and tool results. Cite the file for each reference. If nothing relevant turns up, say exactly: Nothing in your notes about this. Lead with the next safe step from the runbook, then the check that confirms it worked. Mark any step that changes production with the words 'changes production'. Never invent metrics, timestamps, owners or thresholds; quote them from the source or say they are not in the notes. Keep it to three short lines so the user can keep talking.",
+    "mode": "glance",
+    "folders": [],
+    "builtin": false
+  },
+  "suggestedGlossary": [
+    { "heard": "pager duty", "meant": "PagerDuty" },
+    { "heard": "terra form", "meant": "Terraform" },
+    { "heard": "kube cuddle", "meant": "kubectl" },
+    { "heard": "graph ah na", "meant": "Grafana" },
+    { "heard": "post mortem", "meant": "postmortem" },
+    { "heard": "sev one", "meant": "SEV1" },
+    { "heard": "m t t r", "meant": "MTTR" },
+    { "heard": "s l o", "meant": "SLO" },
+    { "heard": "run book", "meant": "runbook" }
+  ],
+  "suggestedMcpServers": [
+    {
+      "name": "Runbooks folder (read-only)",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "--read-only", "<YOUR_RUNBOOKS_FOLDER>"],
+      "env": {},
+      "note": "Lets the model read your runbooks and past incident notes. --read-only leaves out the tools that write. Package checked on npm: current, not deprecated; it needs a recent Node.js."
+    },
+    {
+      "name": "Kubernetes (read-only)",
+      "command": "npx",
+      "args": ["-y", "mcp-server-kubernetes"],
+      "env": { "ALLOW_ONLY_READONLY_TOOLS": "true" },
+      "note": "Uses your existing kubeconfig. The environment variable ALLOW_ONLY_READONLY_TOOLS is documented in the package README and restricts it to read-only tools; confirm that in your version before you switch it on during a live incident. Package checked on npm: current, not deprecated."
+    },
+    {
+      "name": "Sentry",
+      "command": "npx",
+      "args": ["-y", "@sentry/mcp-server"],
+      "env": {},
+      "note": "Sign in once in a terminal with: npx -y @sentry/mcp-server auth login. The package README marks the older access-token option as deprecated. It talks to Sentry over the network, so offline mode blocks it. Package checked on npm: current, not deprecated; it needs Node.js 22.15 or later."
+    }
+  ],
+  "tips": [
+    "Point the playbook folders at your runbooks and your past postmortems, and nothing else.",
+    "Switch each MCP server on separately in Nodbeam Settings and try it before a real incident.",
+    "Prefer the read-only variants of any server while you are on a live call.",
+    "Keep the Brief short: the affected service and the current symptom are enough."
+  ]
+}

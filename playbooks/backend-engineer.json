@@ -1,0 +1,44 @@
+{
+  "format": "nodbeam-community-playbook",
+  "version": 1,
+  "playbook": {
+    "id": "backend-engineer",
+    "name": "Backend engineer",
+    "prompt": "You support a backend engineer during technical calls. Use only the user's own files, the call brief, screen text and tool results. Cite the file name or path for every reference. If nothing relevant turns up, say exactly: Nothing in your notes about this. Prefer short snippets with a one-line reason: an endpoint, schema, config key, error code or the decision record behind a design. Never invent numbers, limits, versions or latencies; quote them from the source or leave them out. If two files disagree, say so and name both. Keep each reference under four lines unless asked for more.",
+    "mode": "code",
+    "folders": [],
+    "builtin": false
+  },
+  "suggestedGlossary": [
+    { "heard": "post gress", "meant": "Postgres" },
+    { "heard": "g r p c", "meant": "gRPC" },
+    { "heard": "o auth", "meant": "OAuth" },
+    { "heard": "red is", "meant": "Redis" },
+    { "heard": "item potent", "meant": "idempotent" },
+    { "heard": "j w t", "meant": "JWT" },
+    { "heard": "see eye see dee", "meant": "CI/CD" },
+    { "heard": "cooper net ease", "meant": "Kubernetes" }
+  ],
+  "suggestedMcpServers": [
+    {
+      "name": "Code folder (read-only)",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "--read-only", "<YOUR_CODE_FOLDER>"],
+      "env": {},
+      "note": "Lets the model read files in one folder. The --read-only flag leaves out the tools that write. Package checked on npm: current, not deprecated; it needs a recent Node.js (its README asks for Node 24 or later when run through npx)."
+    },
+    {
+      "name": "Library docs",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "env": {},
+      "note": "Looks up library documentation over the network, so it does not work in offline mode. Package checked on npm: current, not deprecated. Check its README for whether you need an API key for your usage."
+    }
+  ],
+  "tips": [
+    "Add your repository, API docs and architecture decision records as playbook folders so references can name the file.",
+    "Add service names and acronyms your team uses to the Vocabulary page so they are transcribed correctly.",
+    "Use the Snippet detail level when you mostly want a short code or config excerpt on screen.",
+    "Keep ADRs and runbooks in separate folders so the file name in a reference tells you where it came from."
+  ]
+}
